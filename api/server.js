@@ -1,12 +1,6 @@
 import express from 'express';
 import pg from 'pg';
 
-import path from 'path';
-import { fileURLToPath } from 'url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
 const { Pool } = pg;
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,12 +11,7 @@ const pool = new Pool({
 });
 
 // Ruta principal
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
-
-
-app.get('/api', async (req, res) => {
+app.get('/', async (req, res) => {
   try {
     // Consulta sencilla para verificar que hay conexión real con el contenedor 'db'
     const result = await pool.query('SELECT NOW() AS hora_servidor');
