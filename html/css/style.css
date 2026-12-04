@@ -1,0 +1,17 @@
+html {
+    box-sizing: border-box;
+}
+
+h1 {
+    color: #000000;
+}
+
+h4 {
+    color: #5a5a5a;
+}
+
+.section {
+    width: 30%;
+    text-align: center;
+    margin: auto;
+}
