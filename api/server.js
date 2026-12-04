@@ -1,6 +1,7 @@
 const express = require('express');
 const { Pool } = require('pg');
 
+const { Pool } = pg;
 const app = express();
 const PORT = process.env.PORT || 3000;
 
